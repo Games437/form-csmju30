@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - สินค้าของที่ระลึก 30 ปี</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #eaf6fb;
+            margin: 0;
+        }
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #b3d8f7;
+            padding: 32px;
+        }
+        h1 {
+            color: #2d8cf0;
+            text-align: center;
+        }
+        form {
+            margin-top: 24px;
+        }
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: 500;
+        }
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 6px;
+            border-radius: 6px;
+            border: 1px solid #bbb;
+        }
+        .row {
+            display: flex;
+            gap: 16px;
+        }
+        .row>div {
+            flex: 1;
+        }
+        button {
+            background: #2d8cf0;
+            color: #fff;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-top: 24px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1a6fb3;
+        }
+    </style>
+</head>
+<body>
+    <nav style="background:#2d8cf0; padding:12px 0; box-shadow:0 2px 8px #b3d8f7;">
+        <div style="max-width:1100px; margin:auto; display:flex; justify-content:space-between; align-items:center;">
+            <span style="color:#fff; font-size:1.3em; font-weight:600; letter-spacing:1px;">CS Shop | Admin ระบบจัดการสินค้า</span>
+            <div>
+                <a href="index.html" style="color:#fff; margin-right:18px; text-decoration:none; font-weight:500;">User</a>
+                <a href="admin.html" style="color:#fff; text-decoration:none; font-weight:500;">Admin</a>
+            </div>
+        </div>
+    </nav>
+    <div class="container">
+        <h1 style="color:#2d8cf0; text-align:left;">Admin - เตรียมสินค้าเพื่อขาย</h1>
+        <div style="max-width:600px; margin:32px auto;">
+        <h2 style="color:#2d8cf0; text-align:center; margin-top:32px;">เพิ่ม/stock สินค้าแต่ละประเภท</h2>
+        <form id="admin-stock-form">
+            <label for="product">เลือกประเภทสินค้า</label>
+            <select id="product" name="product" required>
+                <option value="">-- กรุณาเลือกสินค้า --</option>
+                <option value="shirt">เสื้อ</option>
+                <option value="bag">กระเป๋า</option>
+                <option value="cup">แก้ว</option>
+                <option value="hat">หมวก</option>
+                <option value="umbrella">ร่ม</option>
+                <option value="pin">เข็มกลัด</option>
+                <option value="notebook">สมุด</option>
+                <option value="pen">ปากกา</option>
+            </select>
+            <!-- รายละเอียดสินค้าแต่ละประเภท -->
+            <div id="detail-shirt" style="display:none;">
+                <div style="font-size:1.1em; color:#1a6fb3; font-weight:600; margin:12px 0 8px 0;">รายละเอียดสินค้า</div>
+                <label for="product-name">ชื่อสินค้า</label>
+                <input type="text" id="shirt-name" name="shirt-name">
+                <label for="shirt-image">รูปภาพสินค้า</label>
+                <input type="file" id="shirt-image" name="shirt-image" accept="image/*">
+                <label for="shirt-price">ราคา (บาท)</label>
+                <input type="number" id="shirt-price" name="shirt-price" min="0">
+                <div style="display:flex; align-items:center; gap:18px; margin-bottom:8px; margin-top:12px;">
+                    <span style="font-weight:500; margin-right:8px;">สี</span>
+                    <label style="margin:0; display:flex; align-items:center;"><input type="radio" name="color" value="ขาว" required style="vertical-align:middle; margin-right:6px;">ขาว</label>
+                    <label style="margin:0; display:flex; align-items:center;"><input type="radio" name="color" value="ดำ" style="vertical-align:middle; margin-right:6px;">ดำ</label>
+                    <label style="margin:0; display:flex; align-items:center;"><input type="radio" name="color" value="น้ำเงิน" style="vertical-align:middle; margin-right:6px;">น้ำเงิน</label>
+                    <label style="margin:0; display:flex; align-items:center;"><input type="radio" name="color" value="เทา" style="vertical-align:middle; margin-right:6px;">เทา</label>
+                    <label style="margin:0; display:flex; align-items:center;"><input type="radio" name="color" value="ฟ้า" style="vertical-align:middle; margin-right:6px;">ฟ้า</label>
+                </div>
+                <label for="size">ขนาด</label>
+                <select name="size" id="size">
+                    <option value="" selected>-- กรุณาเลือกขนาดไซส์เสื้อ --</option>
+                    <option value="xs">xs</option>
+                    <option value="s">s</option>
+                    <option value="m">m</option>
+                    <option value="l">l</option>
+                    <option value="xl">xl</option>
+                    <option value="xxl">xxl</option>
+                    <option value="3xl">3xl</option>
+                </select>
+                <div style="margin-bottom:10px;">
+                    <label for="qty-shirt" style="font-weight:500; margin-right:8px;">จำนวน</label>
+                    <input type="number" id="qty-shirt" name="qty-shirt" min="1" value="1" style="width:32px; margin-right:8px; text-align:center;"> ตัว
+                </div>
+                <label for="shirt-date-start">วันที่ขาย (ตั้งแต่)</label>
+                <input type="date" id="shirt-date-start" name="shirt-date-start">
+                <label for="shirt-date-end">วันที่ขาย (สิ้นสุด)</label>
+                <input type="date" id="shirt-date-end" name="shirt-date-end">
+            </div>
+            <div id="detail-bag" style="display:none;">
+                <div style="font-size:1.1em; color:#1a6fb3; font-weight:600; margin:12px 0 8px 0;">รายละเอียดสินค้า</div>
+                <label for="bag-name">ชื่อสินค้า</label>
+                <input type="text" id="bag-name" name="bag-name">
+                <label for="bag-image">รูปภาพสินค้า</label>
+                <input type="file" id="bag-image" name="bag-image" accept="image/*">
+                <label for="bag-price">ราคา (บาท)</label>
+                <input type="number" id="bag-price" name="bag-price" min="0">
+                <div style="display:flex; align-items:center; gap:18px; margin-bottom:8px; margin-top:12px;">
+                    <span style="font-weight:500; margin-right:8px;">สี</span>
+                    <label style="margin:0; display:flex; align-items:center;"><input type="radio" name="color" value="ขาว" required style="vertical-align:middle; margin-right:6px;">ขาว</label>
+                    <label style="margin:0; display:flex; align-items:center;"><input type="radio" name="color" value="ดำ" style="vertical-align:middle; margin-right:6px;">ดำ</label>
+                </div>
+                <div style="margin-bottom:10px;">
+                    <label for="qty-bag" style="font-weight:500; margin-right:8px;">จำนวน</label>
+                    <input type="number" id="qty-bag" name="qty-bag" min="1" value="1" style="width:32px; margin-right:8px; text-align:center;"> ใบ
+                </div>
+                <label for="bag-date-start">วันที่ขาย (ตั้งแต่)</label>
+                <input type="date" id="bag-date-start" name="bag-date-start">
+                <label for="bag-date-end">วันที่ขาย (สิ้นสุด)</label>
+                <input type="date" id="bag-date-end" name="bag-date-end">
+            </div>
+            <div id="detail-cup" style="display:none;">
+                <div style="font-size:1.1em; color:#1a6fb3; font-weight:600; margin:12px 0 8px 0;">รายละเอียดสินค้า</div>
+                <label for="cup-name">ชื่อสินค้า</label>
+                <input type="text" id="cup-name" name="cup-name">
+                <label for="cup-image">รูปภาพสินค้า</label>
+                <input type="file" id="cup-image" name="cup-image" accept="image/*">
+                <label for="cup-price">ราคา (บาท)</label>
+                <input type="number" id="cup-price" name="cup-price" min="0">
+                <div style="display:flex; align-items:center; gap:18px; margin-bottom:8px; margin-top:12px;">
+                    <span style="font-weight:500; margin-right:8px;">สี</span>
+                    <label style="margin:0; display:flex; align-items:center;"><input type="radio" name="color" value="ขาว" required style="vertical-align:middle; margin-right:6px;">ขาว</label>
+                    <label style="margin:0; display:flex; align-items:center;"><input type="radio" name="color" value="ดำ" style="vertical-align:middle; margin-right:6px;">ดำ</label>
+                </div>
+                <div style="margin-bottom:10px;">
+                    <label for="qty-cup" style="font-weight:500; margin-right:8px;">จำนวน</label>
+                    <input type="number" id="qty-cup" name="qty-cup" min="1" value="1" style="width:32px; margin-right:8px; text-align:center;"> ใบ
+                </div>
+                <label for="cup-date-start">วันที่ขาย (ตั้งแต่)</label>
+                <input type="date" id="cup-date-start" name="cup-date-start">
+                <label for="cup-date-end">วันที่ขาย (สิ้นสุด)</label>
+                <input type="date" id="cup-date-end" name="cup-date-end">
+            </div>
+            <div id="detail-hat" style="display:none;">
+                <div style="font-size:1.1em; color:#1a6fb3; font-weight:600; margin:12px 0 8px 0;">รายละเอียดสินค้า</div>
+                <label for="hat-name">ชื่อสินค้า</label>
+                <input type="text" id="hat-name" name="hat-name">
+                <label for="hat-image">รูปภาพสินค้า</label>
+                <input type="file" id="hat-image" name="hat-image" accept="image/*">
+                <label for="hat-price">ราคา (บาท)</label>
+                <input type="number" id="hat-price" name="hat-price" min="0">
+                <div style="display:flex; align-items:center; gap:18px; margin-bottom:8px; margin-top:12px;">
+                    <span style="font-weight:500; margin-right:8px;">สี</span>
+                    <label style="margin:0; display:flex; align-items:center;"><input type="radio" name="color" value="ขาว" required style="vertical-align:middle; margin-right:6px;">ขาว</label>
+                    <label style="margin:0; display:flex; align-items:center;"><input type="radio" name="color" value="ดำ" style="vertical-align:middle; margin-right:6px;">ดำ</label>
+                    <label style="margin:0; display:flex; align-items:center;"><input type="radio" name="color" value="เทา" style="vertical-align:middle; margin-right:6px;">เทา</label>
+                    <label style="margin:0; display:flex; align-items:center;"><input type="radio" name="color" value="ครีม" style="vertical-align:middle; margin-right:6px;">ครีม</label>
+                </div>
+                <div style="margin-bottom:10px;">
+                    <label for="qty-hat" style="font-weight:500; margin-right:8px;">จำนวน</label>
+                    <input type="number" id="qty-hat" name="qty-hat" min="1" value="1" style="width:32px; margin-right:8px; text-align:center;"> ใบ
+                </div>
+                <label for="hat-date-start">วันที่ขาย (ตั้งแต่)</label>
+                <input type="date" id="hat-date-start" name="hat-date-start">
+                <label for="hat-date-end">วันที่ขาย (สิ้นสุด)</label>
+                <input type="date" id="hat-date-end" name="hat-date-end">
+            </div>
+            <div id="detail-umbrella" style="display:none;">
+                <div style="font-size:1.1em; color:#1a6fb3; font-weight:600; margin:12px 0 8px 0;">รายละเอียดสินค้า</div>
+                <label for="umbrella-name">ชื่อสินค้า</label>
+                <input type="text" id="umbrella-name" name="umbrella-name">
+                <label for="umbrella-image">รูปภาพสินค้า</label>
+                <input type="file" id="umbrella-image" name="umbrella-image" accept="image/*">
+                <label for="umbrella-price">ราคา (บาท)</label>
+                <input type="number" id="umbrella-price" name="umbrella-price" min="0">
+                <div style="display:flex; align-items:center; gap:18px; margin-bottom:8px; margin-top:12px;">
+                    <span style="font-weight:500; margin-right:8px;">สี</span>
+                    <label style="margin:0; display:flex; align-items:center;"><input type="radio" name="color" value="ขาว" required style="vertical-align:middle; margin-right:6px;">ขาว</label>
+                    <label style="margin:0; display:flex; align-items:center;"><input type="radio" name="color" value="ดำ" style="vertical-align:middle; margin-right:6px;">ดำ</label>
+                    <label style="margin:0; display:flex; align-items:center;"><input type="radio" name="color" value="น้ำเงิน" style="vertical-align:middle; margin-right:6px;">น้ำเงิน</label>
+                    <label style="margin:0; display:flex; align-items:center;"><input type="radio" name="color" value="เทา" style="vertical-align:middle; margin-right:6px;">เทา</label>
+                    <label style="margin:0; display:flex; align-items:center;"><input type="radio" name="color" value="ฟ้า" style="vertical-align:middle; margin-right:6px;">ฟ้า</label>
+                </div>
+                <div style="margin-bottom:10px;">
+                    <label for="qty-umbrella" style="font-weight:500; margin-right:8px;">จำนวน</label>
+                    <input type="number" id="qty-umbrella" name="qty-umbrella" min="1" value="1" style="width:32px; margin-right:8px; text-align:center;"> คัน
+                </div>
+                <label for="umbrella-date-start">วันที่ขาย (ตั้งแต่)</label>
+                <input type="date" id="umbrella-date-start" name="umbrella-date-start">
+                <label for="umbrella-date-end">วันที่ขาย (สิ้นสุด)</label>
+                <input type="date" id="umbrella-date-end" name="umbrella-date-end">
+            </div>
+            <div id="detail-pin" style="display:none;">
+                <div style="font-size:1.1em; color:#1a6fb3; font-weight:600; margin:12px 0 8px 0;">รายละเอียดสินค้า</div>
+                <label for="pin-name">ชื่อสินค้า</label>
+                <input type="text" id="pin-name" name="pin-name">
+                <label for="pin-image">รูปภาพสินค้า</label>
+                <input type="file" id="pin-image" name="pin-image" accept="image/*">
+                <label for="pin-price">ราคา (บาท)</label>
+                <input type="number" id="pin-price" name="pin-price" min="0">
+                <div style="display:flex; align-items:center; gap:18px; margin-bottom:8px; margin-top:12px;">
+                    <span style="font-weight:500; margin-right:8px;">สี</span>
+                    <label style="margin:0; display:flex; align-items:center;"><input type="radio" name="color" value="ขาว" required style="vertical-align:middle; margin-right:6px;">ขาว</label>
+                    <label style="margin:0; display:flex; align-items:center;"><input type="radio" name="color" value="ดำ" style="vertical-align:middle; margin-right:6px;">ดำ</label>
+                    <label style="margin:0; display:flex; align-items:center;"><input type="radio" name="color" value="เงิน" style="vertical-align:middle; margin-right:6px;">เงิน</label>
+                    <label style="margin:0; display:flex; align-items:center;"><input type="radio" name="color" value="ทอง" style="vertical-align:middle; margin-right:6px;">ทอง</label>
+                </div>
+                <div style="margin-bottom:10px;">
+                    <label for="qty-pin" style="font-weight:500; margin-right:8px;">จำนวน</label>
+                    <input type="number" id="qty-pin" name="qty-pin" min="1" value="1" style="width:32px; margin-right:8px; text-align:center;"> อัน
+                </div>
+                <label for="pin-date-start">วันที่ขาย (ตั้งแต่)</label>
+                <input type="date" id="pin-date-start" name="pin-date-start">
+                <label for="pin-date-end">วันที่ขาย (สิ้นสุด)</label>
+                <input type="date" id="pin-date-end" name="pin-date-end">
+            </div>
+            <div id="detail-notebook" style="display:none;">
+                <div style="font-size:1.1em; color:#1a6fb3; font-weight:600; margin:12px 0 8px 0;">รายละเอียดสินค้า</div>
+                <label for="notebook-name">ชื่อสินค้า</label>
+                <input type="text" id="notebook-name" name="notebook-name">
+                <label for="notebook-image">รูปภาพสินค้า</label>
+                <input type="file" id="notebook-image" name="notebook-image" accept="image/*">
+                <label for="notebook-price">ราคา (บาท)</label>
+                <input type="number" id="notebook-price" name="notebook-price" min="0">
+                <div style="display:flex; align-items:center; gap:18px; margin-bottom:8px; margin-top:12px;">
+                    <span style="font-weight:500; margin-right:8px;">สี</span>
+                    <label style="margin:0; display:flex; align-items:center;"><input type="radio" name="notebook-color" value="ขาว" required style="vertical-align:middle; margin-right:6px;">ขาว</label>
+                    <label style="margin:0; display:flex; align-items:center;"><input type="radio" name="notebook-color" value="น้ำเงิน" style="vertical-align:middle; margin-right:6px;">น้ำเงิน</label>
+                    <label style="margin:0; display:flex; align-items:center;"><input type="radio" name="notebook-color" value="ชมพู" style="vertical-align:middle; margin-right:6px;">ชมพู</label>
+                    <label style="margin:0; display:flex; align-items:center;"><input type="radio" name="notebook-color" value="เขียว" style="vertical-align:middle; margin-right:6px;">เขียว</label>
+                </div>
+                <label for="notebook-size">ขนาด</label>
+                <select name="notebook-size" id="notebook-size">
+                    <option value="" selected>-- กรุณาเลือกขนาดสมุด --</option>
+                    <option value="A5">A5</option>
+                    <option value="B5">B5</option>
+                    <option value="A4">A4</option>
+                </select>
+                <label for="notebook-line">เส้น</label>
+                <select name="notebook-line" id="notebook-line">
+                    <option value="" selected>-- กรุณาเลือกเส้น --</option>
+                    <option value="มีเส้น">มีเส้น</option>
+                    <option value="ไม่มีเส้น">ไม่มีเส้น</option>
+                </select>
+                <div style="margin-bottom:10px;">
+                    <label for="qty-notebook" style="font-weight:500; margin-right:8px;">จำนวน</label>
+                    <input type="number" id="qty-notebook" name="qty-notebook" min="1" value="1" style="width:32px; margin-right:8px; text-align:center;"> เล่ม
+                </div>
+                <label for="notebook-date-start">วันที่ขาย (ตั้งแต่)</label>
+                <input type="date" id="notebook-date-start" name="notebook-date-start">
+                <label for="notebook-date-end">วันที่ขาย (สิ้นสุด)</label>
+                <input type="date" id="notebook-date-end" name="notebook-date-end">
+            </div>
+            <div id="detail-pen" style="display:none;">
+                <div style="font-size:1.1em; color:#1a6fb3; font-weight:600; margin:12px 0 8px 0;">รายละเอียดสินค้า</div>
+                <label for="pen-name">ชื่อสินค้า</label>
+                <input type="text" id="pen-name" name="pen-name">
+                <label for="pen-image">รูปภาพสินค้า</label>
+                <input type="file" id="pen-image" name="pen-image" accept="image/*">
+                <label for="pen-price">ราคา (บาท)</label>
+                <input type="number" id="pen-price" name="pen-price" min="0">
+                <div style="display:flex; align-items:center; gap:18px; margin-bottom:8px; margin-top:12px;">
+                    <span style="font-weight:500; margin-right:8px;">สี</span>
+                    <label style="margin:0; display:flex; align-items:center;"><input type="radio" name="pen-color" value="ขาว" required style="vertical-align:middle; margin-right:6px;">ขาว</label>
+                    <label style="margin:0; display:flex; align-items:center;"><input type="radio" name="pen-color" value="ดำ" style="vertical-align:middle; margin-right:6px;">ดำ</label>
+                    <label style="margin:0; display:flex; align-items:center;"><input type="radio" name="pen-color" value="น้ำเงิน" style="vertical-align:middle; margin-right:6px;">น้ำเงิน</label>
+                    <label style="margin:0; display:flex; align-items:center;"><input type="radio" name="pen-color" value="เขียว" style="vertical-align:middle; margin-right:6px;">เขียว</label>
+                </div>
+                <div style="margin-bottom:10px;">
+                    <label for="qty-pen" style="font-weight:500; margin-right:8px;">จำนวน</label>
+                    <input type="number" id="qty-pen" name="qty-pen" min="1" value="1" style="width:32px; margin-right:8px; text-align:center;"> ด้าม
+                </div>
+                <label for="pen-date-start">วันที่ขาย (ตั้งแต่)</label>
+                <input type="date" id="pen-date-start" name="pen-date-start">
+                <label for="pen-date-end">วันที่ขาย (สิ้นสุด)</label>
+                <input type="date" id="pen-date-end" name="pen-date-end">
+            </div>
+            <button type="submit">เพิ่ม/stock สินค้า</button>
+            <!-- ปุ่มล้างข้อมูลในแต่ละประเภทสินค้า -->
+            <button id="reset-btn" type="reset" style="background:#f5a623; color:#fff; display:none; margin-left:16px;">ล้างข้อมูล</button>
+        </form>
+        <script>
+            function showProductDetail() {
+                var val = document.getElementById('product').value;
+                var ids = ['shirt', 'bag', 'cup', 'hat', 'umbrella', 'pin', 'notebook', 'pen'];
+                ids.forEach(function (id) {
+                    document.getElementById('detail-' + id).style.display = (val === id) ? 'block' : 'none';
+                });
+                // แสดงปุ่มล้างข้อมูลเมื่อเลือกสินค้า
+                var resetBtn = document.getElementById('reset-btn');
+                if (val) {
+                    resetBtn.style.display = 'inline-block';
+                } else {
+                    resetBtn.style.display = 'none';
+                }
+            }
+            document.getElementById('product').addEventListener('change', showProductDetail);
+            window.onload = showProductDetail;
+        </script>
+        </div>
+    </div>
+</body>
+</html>
